@@ -1,0 +1,17 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.scenseme.app",
+   "sha256_cert_fingerprints": [
+    "0A:E4:15:82:66:26:C4:2E:E6:1F:95:31:5C:34:D0:04:3E:F4:B6:BD:F7:CA:39:67:E7:ED:91:B2:7F:6A:25:45",
+    "2B:67:B7:CB:1E:C1:45:B5:85:01:42:31:E8:ED:ED:0B:D1:20:52:03:59:47:C9:B0:18:8C:8B:DE:5E:20:70:26",
+    "8C:EC:E7:A2:3E:3C:AD:65:2E:F0:B1:BF:48:4E:A1:57:59:D6:5B:26:F2:7A:2D:68:FC:4B:06:F6:73:94:6B:AB",
+    "73:1A:4B:F7:49:69:E7:AE:32:A0:AD:64:21:CE:A6:49:2A:28:4D:6D:FF:A1:C6:A3:08:95:E7:FF:D6:0D:A8:C2"
+   ]
+  }
+ }
+]
