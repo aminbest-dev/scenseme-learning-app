@@ -497,7 +497,9 @@ const P = {
     if (open) h += `</${open}>`;
     return '<div class="L1">' + band(`<div class="lesson"><div>${wordPanel(id, 1)}</div><div><a class="tag" href="#english">ACE Class · ${L(short(id))}</a><h1 style="font-size:clamp(28px,4vw,40px)">${L(l.t)}</h1><p><b>${L(l.n)}</b></p><p>${L(l.s)}</p>
       <div class="row"><a class="btn" href="#quiz-${id}">${T('Take the quiz', 'Jawab kuiz')}</a><button class="btn line" id="watched" aria-pressed="${!!S.watched[id]}">${S.watched[id] ? T('Marked as read', 'Ditandakan sudah dibaca') : T('Mark as read', 'Tandakan sudah dibaca')}</button></div>
-      ${S.best[id] != null ? `<p class="status">${T('Best quiz score', 'Markah kuiz terbaik')}: ${S.best[id]}/5</p>` : ''}${ask(id)}</div></div>`)
+      ${S.best[id] != null ? `<p class="status">${T('Best quiz score', 'Markah kuiz terbaik')}: ${S.best[id]}/5</p>` : ''}
+      <a class="by" href="#about"><img src="img/nazmin_face.webp" alt=""><span><small>${T('Taught by', 'Diajar oleh')}</small><b>${ME.name}</b><small>${T('Founder of ScenseMe', 'Pengasas ScenseMe')}</small></span></a>
+      ${ask(id)}</div></div>`)
       + evBand(id, T('Video for this lesson', 'Video bagi pelajaran ini'))
       + band(`<div class="read eng">${h}</div>`, 'alt')
       + band(`${S.best[id] == null ? nextBox(id, 1) + '<div style="height:18px"></div>' : ''}<div class="row" style="justify-content:space-between">${i ? `<a class="btn line" href="#lesson-${ids[i - 1]}">${T('Previous lesson', 'Pelajaran sebelumnya')}</a>` : '<span></span>'}${i < ids.length - 1 ? `<a class="btn ${S.best[id] == null ? 'line' : ''}" href="#lesson-${ids[i + 1]}">${T('Next lesson', 'Pelajaran seterusnya')}</a>` : `<a class="btn ${S.best[id] == null ? 'line' : ''}" href="#english">${T('All eight lessons', 'Semua lapan pelajaran')}</a>`}</div>`) + '</div>';
