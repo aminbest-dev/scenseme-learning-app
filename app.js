@@ -837,11 +837,11 @@ const CALCG = [['Planting and harvest', 'Menanam dan menuai'], ['Fertiliser, soi
 function nf3(x) { return (Math.round(x * 1000) / 1000 || 0).toFixed(3).replace('-', '−'); }
 function wt4(kg) { return kg < 1 ? nf(kg * 1000) + ' g' : nf(kg) + ' kg'; }
 let shownCalc = '';
-// Our own app, always first on the Tools page. When it can be downloaded: put the Google Play address in IDENT, and the card shows a button in place of the notice.
+// Our own app, always first on the Tools page. When it can be downloaded: put the Google Play address in IDENT, and the card shows a button in place of the notice, which opens our apps page (how to join the test).
 const IDENT = '';
 const identCard = () => `<article class="ident" aria-labelledby="ident-h"><img class="logo" src="img/ident_logo.webp" alt="" width="96" height="96"><div class="head"><small>${T('Made by ScenseMe', 'Buatan ScenseMe')}</small><h2 id="ident-h">ScenseMe Identilyse</h2></div>
   <p>${T('Identify and analyse plants with your phone camera.', 'Kenal pasti dan analisis tumbuhan dengan kamera telefon anda.')}</p>
-  ${IDENT ? out(IDENT, T('Get it on Google Play', 'Dapatkan di Google Play'), 'btn') : `<p class="wait"><b>${T('Still being tested.', 'Masih diuji.')}</b> ${T('Not available to download yet.', 'Belum boleh dimuat turun.')}</p>`}
+  ${IDENT ? out(IDENT, T('Get it on Google Play', 'Dapatkan di Google Play'), 'btn') : out(T('https://www.scenseme.com/apps', 'https://www.scenseme.com/ms/apps'), `<b>${T('Still being tested.', 'Masih diuji.')}</b> <span>${T('Not available to download yet.', 'Belum boleh dimuat turun.')}</span><i aria-hidden="true">›</i>`, 'wait')}
   <ul><li>${T('Suggests a plant’s name from a photo', 'Mencadangkan nama tumbuhan daripada foto')}</li><li>${T('Labels the parts of a leaf', 'Melabelkan bahagian daun')}</li><li>${T('Measures leaf area', 'Mengukur luas daun')}</li></ul>
   <figure><img src="img/ident_${S.lang ? 'bm' : 'en'}.webp" alt="${T('A maple leaf in the app, with its tip, blade, margin and base labelled', 'Sehelai daun mapel dalam aplikasi, dengan label hujung, lai daun, tepi daun dan pangkal')}" width="594" height="412"><figcaption>${T('A real screen from the app. Leaf photo', 'Paparan sebenar aplikasi. Foto daun')}: ${out('https://www.inaturalist.org/photos/592920336', 'cynthia722, iNaturalist', '')}, CC0</figcaption></figure></article>`;
 const typed = {}; // what is typed in each box, kept while the app is open
