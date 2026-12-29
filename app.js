@@ -916,7 +916,7 @@ function draw() {
   document.documentElement.lang = S.lang ? 'ms' : 'en';
   const open = (!a || r === 'tools') && ['home', 'who', 'learn', 'english', 'quiz', 'gallery', 'tools', 'progress', 'about'].includes(r) || r === 'level', gd = garden();
   document.body.className = 'L' + (S.level || 1) + (open ? ' garden' : '') + (open && !still() ? ' windy' : '');
-  const [, wind, pals, , tall] = GARDENS[gd]; $('#tree').src = `img/tree_${gd}.svg?v=5cffa034`; for (const e of ['#treebox', '#touch']) $(e).style.setProperty('--h', tall); alive = !still() && !(r === 'quiz' && a) && r !== 'review'; Hello.reset(); lively(); Wind(open && !still() ? wind : '');
+  const [, wind, pals, , tall] = GARDENS[gd]; $('#tree').src = `img/tree_${gd}.svg?v=5cffa034`; for (const e of ['#treebox', '#touch']) $(e).style.setProperty('--h', tall); alive = !still() && !((r === 'quiz' && a || r === 'review') && S.cur?.i < S.cur?.qs.length); /* rests only while a question is open; moves again on the results */ Hello.reset(); lively(); Wind(open && !still() ? wind : '');
   $('.bed').style.backgroundImage = `url(img/${gd === 'mixed' ? 'border' : 'bed_' + gd}.svg?v=5cffa034)`;
   $('#pals').innerHTML = pals.map(([f, h, x, y]) => { const [w, t, d] = PALS[f]; return `<div class="pal ${f}" style="--h:${h};--y:${y};left:${x}%"><svg viewBox="0 0 ${w} ${t}" style="aspect-ratio:${w}/${t}">${d}</svg></div>`; }).join('');
   const snowy = gd === 'winter'; $('#cap').innerHTML = snowy ? SNOW.tree : ''; $('#cap').style.display = snowy ? '' : 'none';
