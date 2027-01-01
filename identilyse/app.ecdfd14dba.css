@@ -170,4 +170,6 @@ button.plain{background:none;border:0;padding:8px 4px;font:inherit;color:var(--g
 #p-name{margin-top:10px}
 #n-list th,#n-list td{padding:8px 3px;font-size:14px}#n-list .key{margin:0 5px 0 0}
 
+.fold{padding:0 12px}.fold>.card{margin-bottom:12px}
+
 body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}.camera{padding-top:env(safe-area-inset-top,0px)}.webnote ol,.webnote ul{padding-left:22px}
