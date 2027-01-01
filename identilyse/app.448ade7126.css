@@ -172,5 +172,6 @@ button.plain{background:none;border:0;padding:8px 4px;font:inherit;color:var(--g
 
 .fold{padding:0 12px}.fold>.card{margin-bottom:12px}
 html.answering,html.answering *{overflow-anchor:none}
+#n-steps~.stage canvas{height:clamp(150px,calc(100vh - 305px),min(62vh,calc(var(--r,1.2)*100vw)));height:clamp(150px,calc(100svh - 305px),min(62vh,calc(var(--r,1.2)*100vw)))}
 
 body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}.camera{padding-top:env(safe-area-inset-top,0px)}.webnote ol,.webnote ul{padding-left:22px}
