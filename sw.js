@@ -12,7 +12,8 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   await self.skipWaiting();
 })()));
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k !== BOX) await caches.delete(k);
+  // Only our own older copies: Identilyse (identilyse/) keeps its own at this address.
+  for (const k of await caches.keys()) if (k.startsWith('scenseme-') && k !== BOX) await caches.delete(k);
   await self.clients.claim();
 })()));
 const keep = async (key, r) => {
@@ -23,7 +24,7 @@ const keep = async (key, r) => {
 };
 self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url);
-  if (q.method !== 'GET' || u.origin !== location.origin || u.pathname.endsWith('/version.txt') || q.headers.has('range')) return;
+  if (q.method !== 'GET' || u.origin !== location.origin || u.pathname.endsWith('/version.txt') || u.href.startsWith(page + 'identilyse/') || q.headers.has('range')) return;
   const key = q.mode === 'navigate' ? (bare(q.url) === page ? page : q.url) : q.url;
   e.respondWith((async () => {
     const box = await caches.open(BOX);
